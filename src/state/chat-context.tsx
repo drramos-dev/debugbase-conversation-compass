@@ -118,7 +118,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const retry = useCallback(() => {
     if (!lastPrompt.current) return;
     setMessages((m) => {
-      const i = m.findLastIndex((x) => x.role === "user");
+      let i = -1;
+      for (let k = m.length - 1; k >= 0; k--) if (m[k].role === "user") { i = k; break; }
       return i >= 0 ? m.slice(0, i) : m;
     });
     void send(lastPrompt.current);
