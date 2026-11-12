@@ -2,7 +2,7 @@ import { Check, Copy } from "lucide-react";
 import { useCopy } from "@/hooks/use-copy";
 import type { ReactNode } from "react";
 
-export function CodeBlock({ language, raw, children }: { language?: string; raw: string; children: ReactNode }) {
+export function CodeBlock({ language, raw, children }: { language?: string | undefined; raw: string; children: ReactNode }) {
   const { copied, copy } = useCopy();
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-border bg-code">
