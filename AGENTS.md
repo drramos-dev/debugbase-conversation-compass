@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend only: no Supabase/Lovable Cloud/auth/server functions; backend lives on an external VPS (access control at its proxy).
+- All chat I/O goes through the `ChatService` interface in `src/services/api`; demo vs HTTP is chosen by `VITE_API_BASE_URL` so the backend swap needs no UI changes.
+- API contracts in `docs/API.md` are proposals; keep them in sync with `src/types/chat.ts`.
